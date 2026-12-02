@@ -111,6 +111,7 @@ th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)} th{color
 .band h2{color:#fff} .band p{color:#c3cde0}
 .band .sub-form input{border-color:transparent}
 .band .btn{background:var(--gold);color:#fff} .band .form-msg{color:#d9b56a}
+.beehiiv-wrap{margin-top:20px;max-width:480px;min-height:52px}
 
 /* new blocks */
 .section{margin-top:80px}
@@ -402,13 +403,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p style="margin:0">Un consejo de ahorro + un concepto de inversión. 5 minutos. Gratis, sin compromiso. Es la mejor forma de empezar.</p>
     </div>
     <div>
-      <!-- El formulario de Beehiiv se activa solo al rellenar BEEHIIV_FORM_ID en el código JavaScript de abajo. -->
-      <div id="beehiiv-slot"></div>
-      <form class="sub-form" id="sub-form-provisional" onsubmit="return subscribe(this)">
-        <input type="email" required placeholder="tu@email.com" aria-label="Email">
-        <button class="btn">Suscribirme gratis</button>
-      </form>
-      <div class="form-msg"></div>
+      <!-- Formulario de suscripción de Beehiiv ("formulario web"). Los emails van directos a Beehiiv → Subscribers. -->
+      <div class="beehiiv-wrap">
+        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="b9149014-f93a-4f5c-87eb-1ef481587736"></script>
+      </div>
       <p style="font-size:.8rem;margin:10px 0 0;color:#8e9bb5">Al suscribirte aceptas la <a href="#privacidad" style="color:#d9b56a">política de privacidad</a>. Solo usamos tu email para enviarte la newsletter y te das de baja con un clic.</p>
     </div>
   </div>
@@ -432,25 +430,6 @@ const store = {
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
 $('#yr').textContent = new Date().getFullYear();
-
-/* ---------- newsletter (Beehiiv) ----------
-   PASO ÚNICO: en Beehiiv ve a Audience → Subscribe forms → tu formulario → Embed.
-   En el código verás algo como  src="https://embeds.beehiiv.com/1a2b3c4d-....."
-   Copia SOLO ese código largo (lo que va después de embeds.beehiiv.com/) y pégalo entre las comillas. */
-const BEEHIIV_FORM_ID = '';
-
-if (BEEHIIV_FORM_ID) {
-  $('#sub-form-provisional').style.display = 'none';
-  $('#beehiiv-slot').innerHTML = `<iframe src="https://embeds.beehiiv.com/${BEEHIIV_FORM_ID}?slim=true" data-test-id="beehiiv-embed" height="52" frameborder="0" scrolling="no" style="margin:20px 0 0;border-radius:6px;background:transparent;width:100%;max-width:480px"></iframe>`;
-}
-
-function subscribe(form){
-  // Formulario provisional (solo se usa mientras BEEHIIV_FORM_ID esté vacío): abre un correo de suscripción.
-  const email = form.querySelector('input').value;
-  location.href = 'mailto:crescoracapital@gmail.com?subject=' + encodeURIComponent('Quiero suscribirme a la newsletter') + '&body=' + encodeURIComponent('Mi email: ' + email);
-  form.nextElementSibling.textContent = '¡Gracias! Envía el correo que se ha abierto y quedarás apuntado.';
-  form.reset(); return false;
-}
 
 /* compound interest: monthly contributions, monthly compounding */
 function grow(ini, mes, anos, rentPct){
