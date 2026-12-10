@@ -439,12 +439,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p style="margin:0">Un consejo de ahorro + un concepto de inversión. 5 minutos. Gratis, sin compromiso. Es la mejor forma de empezar.</p>
     </div>
     <div>
-      <!-- Formulario de suscripción de Beehiiv ("formulario web"). Los emails van directos a Beehiiv → Subscribers. -->
-      <div class="beehiiv-wrap">
-        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="b9149014-f93a-4f5c-87eb-1ef481587736"></script>
-      </div>
-      <!-- Respaldo: se muestra solo si el formulario de Beehiiv no carga (bloqueadores, Safari, etc.) -->
-      <form class="sub-form fallback-form" id="fallback-form" hidden>
+      <!-- Formulario propio: abre la página de suscripción de Beehiiv con el email ya escrito -->
+      <form class="sub-form fallback-form" id="fallback-form">
         <input type="email" id="fallback-email" placeholder="Tu correo electrónico" required autocomplete="email">
         <button class="btn" type="submit">Suscribirme gratis</button>
       </form>
@@ -783,10 +779,7 @@ if(navigator.clipboard){navigator.clipboard.writeText(u).then(done,function(){pr
 <script>
 (function(){
   var SUB='https://crescoras-newsletter.beehiiv.com/subscribe';
-  var wrap=document.querySelector('.beehiiv-wrap'),f=document.getElementById('fallback-form');
-  if(!wrap||!f)return;
-  function loaded(){var fr=wrap.querySelector('iframe');return fr&&fr.offsetHeight>20;}
-  setTimeout(function(){ if(!loaded()){ wrap.style.display='none'; f.hidden=false; } },4000);
+  var f=document.getElementById('fallback-form'); if(!f)return;
   f.addEventListener('submit',function(e){e.preventDefault();
     var em=document.getElementById('fallback-email').value.trim();
     window.open(SUB+(em?'?email='+encodeURIComponent(em):''),'_blank','noopener');});
