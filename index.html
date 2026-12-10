@@ -131,6 +131,10 @@ th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)} th{color
 .just-arrived{margin-top:28px;padding-top:24px;border-top:1px solid rgba(217,181,106,.35);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .just-arrived h3{color:#fff;margin:0 0 4px}.just-arrived p{margin:0}
 .just-arrived .acts{display:flex;gap:10px;flex-wrap:wrap}
+.fallback-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;max-width:480px}
+.fallback-form[hidden]{display:none}
+.fallback-form input{flex:1 1 220px;min-width:0;padding:.8em 1em;border-radius:6px;border:1px solid transparent;font:1rem Inter,sans-serif}
+.fallback-form .btn{flex:0 0 auto}
 .band .btn.ghost{background:transparent;color:#d9b56a;border:1.5px solid #d9b56a}
 /* móvil pequeño (Android ~360px) */
 @media(max-width:560px){
@@ -439,6 +443,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="beehiiv-wrap">
         <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="b9149014-f93a-4f5c-87eb-1ef481587736"></script>
       </div>
+      <!-- Respaldo: se muestra solo si el formulario de Beehiiv no carga (bloqueadores, Safari, etc.) -->
+      <form class="sub-form fallback-form" id="fallback-form" hidden>
+        <input type="email" id="fallback-email" placeholder="Tu correo electrónico" required autocomplete="email">
+        <button class="btn" type="submit">Suscribirme gratis</button>
+      </form>
       <p style="font-size:.8rem;margin:10px 0 0;color:#8e9bb5">Al suscribirte aceptas la <a href="#privacidad" style="color:#d9b56a">política de privacidad</a>. Solo usamos tu email para enviarte la newsletter y te das de baja con un clic.</p>
       <div class="start-date">📅 Primer envío: <b>domingo 21 de febrero</b> · después, cada 15 días</div>
     </div>
@@ -770,6 +779,18 @@ window.addEventListener('hashchange',route); route();
 (function(){var b=document.getElementById('copy-archivo'),a=document.getElementById('archivo-link');if(!b||!a)return;
 b.addEventListener('click',function(){var u=a.href,done=function(){b.textContent='¡Enlace copiado!';setTimeout(function(){b.textContent='Copiar enlace'},2000)};
 if(navigator.clipboard){navigator.clipboard.writeText(u).then(done,function(){prompt('Copia el enlace:',u)})}else{prompt('Copia el enlace:',u)}});})();
+</script>
+<script>
+(function(){
+  var SUB='https://crescoras-newsletter.beehiiv.com/subscribe';
+  var wrap=document.querySelector('.beehiiv-wrap'),f=document.getElementById('fallback-form');
+  if(!wrap||!f)return;
+  function loaded(){var fr=wrap.querySelector('iframe');return fr&&fr.offsetHeight>20;}
+  setTimeout(function(){ if(!loaded()){ wrap.style.display='none'; f.hidden=false; } },4000);
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var em=document.getElementById('fallback-email').value.trim();
+    window.open(SUB+(em?'?email='+encodeURIComponent(em):''),'_blank','noopener');});
+})();
 </script>
 </body>
 </html>
