@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Seguridad: solo se permite cargar código y estilos de esta web y de Google Fonts -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Crescora Capital · Aprende a ahorrar e invertir desde cero</title>
 <meta name="description" content="Aprende a ahorrar e invertir desde cero. Curso gratis, calculadoras de nómina e interés compuesto y una newsletter quincenal de educación financiera para jóvenes.">
 <link rel="canonical" href="https://crescoracapital.com/">
@@ -131,10 +134,9 @@ th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)} th{color
 .just-arrived{margin-top:28px;padding-top:24px;border-top:1px solid rgba(217,181,106,.35);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .just-arrived h3{color:#fff;margin:0 0 4px}.just-arrived p{margin:0}
 .just-arrived .acts{display:flex;gap:10px;flex-wrap:wrap}
-.fallback-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;max-width:480px}
-.fallback-form[hidden]{display:none}
-.fallback-form input{flex:1 1 220px;min-width:0;padding:.8em 1em;border-radius:6px;border:1px solid transparent;font:1rem Inter,sans-serif}
-.fallback-form .btn{flex:0 0 auto}
+.sub-cta{margin-top:20px;max-width:480px}
+.sub-cta .sub-btn{display:block;text-align:center;font-size:1.05rem;padding:1em 1.4em}
+.sub-cta small{display:block;margin-top:8px;color:#c3cde0;font-size:.82rem}
 .band .btn.ghost{background:transparent;color:#d9b56a;border:1.5px solid #d9b56a}
 /* móvil pequeño (Android ~360px) */
 @media(max-width:560px){
@@ -439,11 +441,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p style="margin:0">Un consejo de ahorro + un concepto de inversión. 5 minutos. Gratis, sin compromiso. Es la mejor forma de empezar.</p>
     </div>
     <div>
-      <!-- Formulario propio: abre la página de suscripción de Beehiiv con el email ya escrito -->
-      <form class="sub-form fallback-form" id="fallback-form">
-        <input type="email" id="fallback-email" placeholder="Tu correo electrónico" required autocomplete="email">
-        <button class="btn" type="submit">Suscribirme gratis</button>
-      </form>
+      <!-- Botón de suscripción: lleva a la página de alta de Beehiiv (un solo paso) -->
+      <div class="sub-cta">
+        <a class="btn sub-btn" href="https://crescoras-newsletter.beehiiv.com/subscribe" target="_blank" rel="noopener">Suscribirme gratis →</a>
+        <small>Te llevamos a nuestra página de suscripción: escribe tu correo y listo.</small>
+      </div>
       <p style="font-size:.8rem;margin:10px 0 0;color:#8e9bb5">Al suscribirte aceptas la <a href="#privacidad" style="color:#d9b56a">política de privacidad</a>. Solo usamos tu email para enviarte la newsletter y te das de baja con un clic.</p>
       <div class="start-date">📅 Primer envío: <b>domingo 21 de febrero</b> · después, cada 15 días</div>
     </div>
@@ -757,7 +759,8 @@ $$('.nomina').forEach(mountNomina);
 
 /* ---------- router ---------- */
 function route(){
-  const h=(location.hash||'#inicio').slice(1);
+  let h=(location.hash||'#inicio').slice(1);
+  if(!/^[a-z0-9-]+$/.test(h)) h='inicio'; // ignora direcciones con símbolos raros
   if(h==='suscribir'){ return; }
   if(h==='nomina-home'){ $$('section.page').forEach(s=>s.classList.toggle('active',s.id==='p-inicio')); $('#nomina-home').scrollIntoView({behavior:'smooth'}); return; }
   let page=h, m=h.match(/^leccion-(\d+)$/);
@@ -775,15 +778,6 @@ window.addEventListener('hashchange',route); route();
 (function(){var b=document.getElementById('copy-archivo'),a=document.getElementById('archivo-link');if(!b||!a)return;
 b.addEventListener('click',function(){var u=a.href,done=function(){b.textContent='¡Enlace copiado!';setTimeout(function(){b.textContent='Copiar enlace'},2000)};
 if(navigator.clipboard){navigator.clipboard.writeText(u).then(done,function(){prompt('Copia el enlace:',u)})}else{prompt('Copia el enlace:',u)}});})();
-</script>
-<script>
-(function(){
-  var SUB='https://crescoras-newsletter.beehiiv.com/subscribe';
-  var f=document.getElementById('fallback-form'); if(!f)return;
-  f.addEventListener('submit',function(e){e.preventDefault();
-    var em=document.getElementById('fallback-email').value.trim();
-    window.open(SUB+(em?'?email='+encodeURIComponent(em):''),'_blank','noopener');});
-})();
 </script>
 </body>
 </html>
